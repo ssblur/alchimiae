@@ -17,6 +17,7 @@ import net.minecraft.network.chat.Component
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.sounds.SoundEvents
 import net.minecraft.world.entity.player.Inventory
+import net.minecraft.world.inventory.Slot
 import kotlin.math.min
 
 class AlchemyTableScreen(val menu: AlchemyTableMenu, inventory: Inventory, component: Component):
@@ -85,19 +86,6 @@ class AlchemyTableScreen(val menu: AlchemyTableMenu, inventory: Inventory, compo
 
   override fun render(guiGraphics: GuiGraphics, i: Int, j: Int, f: Float) {
     super.render(guiGraphics, i, j, f)
-
-    if(filter != null)
-      for(slot in menu.slots) {
-        if(slot == menu.resultSlot || slot == menu.grinderSlot) continue
-        if(ClientAlchemyHelper.get(slot.item)?.contains(filter) != true || slot.item.isEmpty)
-          guiGraphics.fill(
-            leftPos + slot.x,
-            topPos + slot.y,
-            leftPos + slot.x + 16,
-            topPos + slot.y + 16,
-            0xaa000000u.toInt()
-          )
-      }
   }
 
   override fun renderBackground(guiGraphics: GuiGraphics, i: Int, j: Int, f: Float) {
@@ -115,6 +103,27 @@ class AlchemyTableScreen(val menu: AlchemyTableMenu, inventory: Inventory, compo
       4210752,
       false
     )
+  }
+
+  override fun renderSlot(guiGraphics: GuiGraphics, slot: Slot) {
+    guiGraphics.pose().pushPose()
+    if(filter != null) {
+      guiGraphics.setColor(1.0f, 1.0f, 1.0f, 1.0f)
+      if(slot != menu.resultSlot && slot != menu.grinderSlot) {
+        if (ClientAlchemyHelper.get(slot.item)?.contains(filter) != true || slot.item.isEmpty) {
+          guiGraphics.setColor(0.7f, 0.7f, 0.7f, 1.0f)
+          guiGraphics.fill(
+            slot.x,
+            slot.y,
+            slot.x + 16,
+            slot.y + 16,
+            0x44000000u.toInt()
+          )
+        }
+      }
+    }
+    super.renderSlot(guiGraphics, slot)
+    guiGraphics.pose().popPose()
   }
 
   companion object {
