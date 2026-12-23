@@ -20,7 +20,7 @@ class AlchemindexItem: Item(Properties()) {
     player.openMenu(SimpleMenuProvider { i, _, _ ->
       AlchemindexMenu(i)
     })
-    return super.use(level, player, interactionHand)
+    return InteractionResultHolder.success(player.getItemInHand(interactionHand))
   }
 
   override fun appendHoverText(
