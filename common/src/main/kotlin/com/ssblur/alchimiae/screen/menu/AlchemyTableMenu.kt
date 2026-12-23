@@ -132,7 +132,7 @@ class AlchemyTableMenu(i: Int, val inventory: Inventory? = null, val blockEntity
         }
         return ItemStack.EMPTY
       } else { // machine inventory
-        if (moveItemStackTo(item, 11, 36 + 10, true)) {
+        if (moveItemStackTo(item, 11, 36 + 11, true)) {
           updateCraftingRecipe()
           return item.copy()
         }
