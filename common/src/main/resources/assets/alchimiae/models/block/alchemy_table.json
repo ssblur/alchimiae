@@ -1,6 +1,6 @@
 {
 	"format_version": "1.9.0",
-	"credit": "Made with Blockbench",
+	"parent": "block/block",
 	"textures": {
 		"0": "alchimiae:block/alchemy_table",
 		"particle": "alchimiae:block/alchemy_table"
@@ -33,26 +33,5 @@
 				"down": {"uv": [8, 0, 9.5, 2], "texture": "#0"}
 			}
 		}
-	],
-	"display": {
-		"thirdperson_righthand": {
-			"translation": [0, 3.5, 0],
-			"scale": [0.33, 0.33, 0.33]
-		},
-		"thirdperson_lefthand": {
-			"translation": [0, 1.75, 0],
-			"scale": [0.32, 0.32, 0.32]
-		},
-		"ground": {
-			"translation": [0, 2.25, 0],
-			"scale": [0.66, 0.66, 0.66]
-		},
-		"gui": {
-			"rotation": [30, 225, 0],
-			"scale": [0.625, 0.625, 0.625]
-		},
-		"head": {
-			"translation": [0, 14, 0]
-		}
-	}
+	]
 }
